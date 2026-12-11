@@ -31,7 +31,9 @@
   }
 
   if (/^[A-Za-z0-9_-]{43}$/.test(token)) {
-    openCard().catch(() => { message.textContent = '카드를 열 수 없어요. 받은 링크 전체를 다시 열어주세요.'; });
+    addEventListener('load', () => {
+      openCard().catch(() => { message.textContent = '카드를 열 수 없어요. 받은 링크 전체를 다시 열어주세요.'; });
+    }, { once: true });
   } else {
     message.textContent = '받은 링크 전체를 열면 축하 카드를 볼 수 있어요.';
   }
